@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мои задачи — Планировщик</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Мои задачи</h1>
+        <p class="subtitle" id="last-updated">Загрузка...</p>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" title="Переключить тему" aria-label="Переключить тему">🌙</button>
+      </div>
+    </header>
+
+    <section class="stats" id="stats">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-total">0</span>
+        <span class="stat-label">Всего</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-active">0</span>
+        <span class="stat-label">В работе</span>
+      </div>
+      <div class="stat-card stat-warn">
+        <span class="stat-value" id="stat-urgent">0</span>
+        <span class="stat-label">Срочно / Просрочено</span>
+      </div>
+      <div class="stat-card stat-done">
+        <span class="stat-value" id="stat-done">0</span>
+        <span class="stat-label">Выполнено</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="search-wrap">
+        <input type="search" id="search-input" placeholder="Поиск по задачам..." autocomplete="off" />
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="active">Активные</button>
+        <button class="filter-btn" data-filter="overdue">Просроченные</button>
+        <button class="filter-btn" data-filter="done">Выполненные</button>
+      </div>
+    </section>
+
+    <main id="task-groups" class="task-groups"></main>
+
+    <footer class="footer">
+      <span>Обновляется через GitHub · <code id="repo-file">tasks.json</code></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
